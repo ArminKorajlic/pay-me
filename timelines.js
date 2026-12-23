@@ -4,6 +4,7 @@
 import { POT } from './cat.js'
 
 export const ASK_SECONDS = 4.6
+export const THREAT_SECONDS = 3.4
 export const THANKS_SECONDS = 4.4
 
 const POUR_SECONDS = 1.3
@@ -20,11 +21,15 @@ const mix = (from, to, amount) => from + (to - from) * amount
 const bump = value => Math.sin(clamp(value) * Math.PI)
 const sideOf = index => (index === 0 ? -1 : 1)
 
-function setMood(cat, happy, eyeSize = 1) {
+function setMood(cat, mood, eyeSize = 1) {
+  const happy = mood === 'happy'
+  const angry = mood === 'angry'
+  cat.eyes.angryBrows.forEach(brow => { brow.visible = angry })
+  cat.knife.visible = angry
   cat.eyes.happy.forEach(eye => { eye.visible = happy })
   cat.eyes.open.forEach(eye => {
     eye.visible = !happy
-    eye.scale.set(0.9 * eyeSize, 1.1 * eyeSize, 0.5)
+    eye.scale.set(0.9 * eyeSize, (angry ? 0.85 : 1.1) * eyeSize, 0.5)
   })
 }
 
@@ -42,7 +47,7 @@ export function poseAsk({ cat, coins, hearts }, time) {
   const beckon = span(time, 2.2, 4.2)
   hide(coins)
   hide(hearts)
-  setMood(cat, false, mix(1, 1.2, plead))
+  setMood(cat, 'pleading', mix(1, 1.2, plead))
   poseEars(cat, lookDown)
   cat.root.position.y = bump(span(time, 0, 0.35)) * 0.22
   cat.root.rotation.y = 0
@@ -51,6 +56,26 @@ export function poseAsk({ cat, coins, hearts }, time) {
   cat.tail.rotation.y = Math.sin(time * 3.4) * 0.22 * (1 - span(time, 4, ASK_SECONDS))
   cat.arms[0].rotation.set(0, 0, 0)
   cat.arms[1].rotation.set(lift * ARM_UP + Math.sin(beckon * Math.PI * 6) ** 2 * 0.7, 0, lift * 0.8)
+}
+
+/** Run out of patience: pull out a tiny knife, wave it, and take one hop closer. */
+export function poseThreat({ cat, coins, hearts }, time) {
+  const draw = smooth(span(time, 0.25, 0.75))
+  const wave = Math.sin(span(time, 1.1, 2.3) * Math.PI * 4) * bump(span(time, 1.1, 2.3))
+  const closer = smooth(span(time, 2.5, 2.85))
+  hide(coins)
+  hide(hearts)
+  setMood(cat, 'angry', 1.05)
+  poseEars(cat, 0.55 * draw)
+  cat.root.position.y = bump(span(time, 2.5, 2.85)) * 0.2
+  cat.root.rotation.y = 0
+  cat.root.scale.setScalar(mix(1, 1.06, closer))
+  cat.head.rotation.set(mix(0, 0.16, draw), 0, mix(0.15, -0.08, draw))
+  cat.tail.rotation.y = Math.sin(time * 8) * 0.3 * (1 - span(time, 2.8, THREAT_SECONDS))
+  cat.arms[0].rotation.set(0, 0, 0)
+  cat.arms[1].rotation.set(mix(-0.4, -1.75, draw), 0, mix(0.2, 1.1, draw) + wave * 0.22)
+  cat.knife.rotation.z = -0.3 - wave * 0.5
+  cat.knife.scale.setScalar(Math.max(0.01, draw))
 }
 
 function poseCoin(coin, index, count, time) {
@@ -83,7 +108,7 @@ export function poseThanks({ cat, coins, hearts }, time, coinCount) {
   const squash = 0.13 * (bump(span(time, JUMP_AT - 0.25, JUMP_AT)) + bump(span(time, landed, landed + 0.28)))
   const cheer = smooth(span(time, JUMP_AT - 0.1, JUMP_AT + 0.2)) * (1 - smooth(span(time, landed + 0.3, landed + 0.8)))
 
-  setMood(cat, time > 1.7, 1.2)
+  setMood(cat, time > 1.7 ? 'happy' : 'pleading', 1.2)
   poseEars(cat, 0)
   cat.root.position.y = bump(jump) * 0.95
   cat.root.rotation.y = smooth(jump) * Math.PI * 2

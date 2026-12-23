@@ -1,7 +1,8 @@
 # Pay Me
 
 A tiny tip jar for trying out Möbius credits. A little 3D cat asks for money, Möbius shows its
-own Pay sheet, and the cat thanks you when the payment goes through.
+own Pay sheet, and the cat thanks you when the payment goes through. Keep it waiting, or cancel, and it
+pulls out a tiny knife.
 
 - Payments go to `@armink`, the creator. The price list belongs to `@armink`'s `pay-me` prices on the credits service.
   The app shows whatever is published there.

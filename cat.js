@@ -40,7 +40,9 @@ function addEyes(head, ink) {
   })
   const happy = mirrored(side => part(head, new THREE.TorusGeometry(0.15, 0.038, 12, 28, Math.PI), ink,
     [side * 0.42, 0.62, 0.86], { rotation: [-0.1, side * 0.42, 0], shadow: false }))
-  return { open, happy }
+  const angryBrows = mirrored(side => part(head, new THREE.CapsuleGeometry(0.04, 0.26, 6, 12), ink,
+    [side * 0.4, 0.97, 0.78], { rotation: [-0.3, side * 0.35, Math.PI / 2 + side * 0.5], shadow: false }))
+  return { open, happy, angryBrows }
 }
 
 function addMuzzle(head, ink) {
@@ -81,6 +83,27 @@ function addArm(body, side, coat) {
   return arm
 }
 
+function bladeShape() {
+  const outline = new THREE.Shape()
+  outline.moveTo(0.12, 0)
+  outline.lineTo(-0.12, 0)
+  outline.lineTo(-0.12, 0.4)
+  outline.quadraticCurveTo(-0.08, 0.6, 0.12, 0.68)
+  outline.lineTo(0.12, 0)
+  return new THREE.ExtrudeGeometry(outline, { depth: 0.03, bevelSize: 0.016, bevelThickness: 0.016, bevelSegments: 3 })
+}
+
+// A toy-sized kitchen knife, blade up when the arm points at the viewer.
+function addKnife(arm) {
+  const knife = group(arm, [0, -0.74, 0.12])
+  // The second turn undoes the raised arm's twist, so the flat of the blade faces the viewer.
+  knife.rotation.set(Math.PI / 2, -1.1, 0)
+  const steel = new THREE.MeshStandardMaterial({ color: 0xf4f9fc, roughness: 0.2, metalness: 0.15, emissive: 0x9fb6c4, emissiveIntensity: 0.35 })
+  part(knife, new THREE.CapsuleGeometry(0.085, 0.24, 8, 18), gloss(0xd8433f), [0, 0.05, 0])
+  part(knife, bladeShape(), steel, [0, 0.23, -0.015])
+  return knife
+}
+
 function addTail(body, coat) {
   const tail = group(body, [0.28, 0.3, -0.45])
   const curve = new THREE.CatmullRomCurve3([[0, 0, 0], [0.55, 0.02, -0.12], [0.95, 0.35, -0.1], [0.92, 0.8, 0]]
@@ -101,7 +124,7 @@ export function createCat() {
   part(root, new THREE.TorusGeometry(0.42, 0.06, 12, 40), gloss(0xd8433f), [0, 1.13, 0.06], { rotation: [Math.PI / 2 + 0.12, 0, 0] })
   part(root, ball(0.1), gloss(GOLD), [0, 1.0, 0.53])
   const arms = mirrored(side => addArm(root, side, coat))
-  return { root, arms, tail: addTail(root, coat), ...addHead(root, coat, ink) }
+  return { root, arms, knife: addKnife(arms[1]), tail: addTail(root, coat), ...addHead(root, coat, ink) }
 }
 
 function poundSign() {

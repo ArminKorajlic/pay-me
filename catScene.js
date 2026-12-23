@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { createCat, createCoin, createHeart, createPot } from './cat.js'
-import { ASK_SECONDS, THANKS_SECONDS, poseAsk, poseThanks } from './timelines.js'
+import { ASK_SECONDS, THANKS_SECONDS, THREAT_SECONDS, poseAsk, poseThanks, poseThreat } from './timelines.js'
 
 const MAX_COINS = 24
 const HEART_COUNT = 6
@@ -56,6 +56,7 @@ export function createCatScene(canvas) {
 
   const shows = {
     ask: { seconds: ASK_SECONDS, pose: poseAsk },
+    threat: { seconds: THREAT_SECONDS, pose: poseThreat },
     thanks: { seconds: THANKS_SECONDS, pose: poseThanks },
   }
   let current = { ...shows.ask, time: 0, coinCount: 1 }
