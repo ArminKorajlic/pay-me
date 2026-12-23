@@ -1,0 +1,56 @@
+{
+  "id": "pay-me",
+  "name": "Pay Me",
+  "version": "0.1.0",
+  "description": "A little 3D cat that asks for Möbius credits and thanks you, for testing payments.",
+  "entry": "index.jsx",
+  "icon": "icon.png",
+  "offline_capable": false,
+  "store": {
+    "tagline": "A little 3D cat with an empty money pot. Pay it and it jumps for joy.",
+    "description": "Pay Me is a tiny tip jar and a friendly way to try payments with Möbius credits.\n\nA ginger cat looks into its empty money pot, gives you big eyes and beckons. Pick £1, £5, £10, £50 or £100. Coins drop into the pot, and the cat spins and jumps with hearts. The more you pay, the fuller the pot.\n\nWhat your money does: payments go to the app's creator, @armink, as a tip. You get the animation and a receipt number, and nothing else is unlocked.\n\nYou stay in control: Möbius shows its own Pay sheet with the amount and who is paid, and nothing is taken until you confirm there. A retry or a reload never charges the same payment twice. The app never sees your balance or your card.\n\nYou need Möbius credits connected to pay. Animations stay still if your device asks for reduced motion.",
+    "hero": "static/store/hero.png",
+    "screenshots": [
+      {
+        "src": "static/store/ask.png",
+        "alt": "Pay Me on a phone: a ginger 3D cat beckons beside an empty purple pot with a pound sign, above buttons for £1, £5, £10, £50 and £100 and a Pay £10 button.",
+        "label": "Pick an amount"
+      },
+      {
+        "src": "static/store/thanks.png",
+        "alt": "The cat smiles with both paws up and hearts around it, coins in the pot, and the text £10 was taken from your credits with a receipt number.",
+        "label": "A very happy cat"
+      },
+      {
+        "src": "static/store/coins.png",
+        "alt": "On a desktop screen, gold coins fall into the heaped money pot while the cat watches, under the title Purrfect. Thank you!",
+        "label": "Bigger tips, fuller pot"
+      },
+      {
+        "src": "static/store/desktop.png",
+        "alt": "On a desktop screen, the cat droops its ears and looks into its empty money pot, with £5 selected below.",
+        "label": "The empty pot"
+      }
+    ],
+    "category": "party"
+  },
+  "permissions": {
+    "spend_credits": ["armink/pay-me"]
+  },
+  "service": {
+    "id": "pay-me",
+    "entry": "service.py",
+    "access": "self"
+  },
+  "source_files": [
+    "PayPanel.jsx",
+    "CatStage.jsx",
+    "payments.js",
+    "cat.js",
+    "catScene.js",
+    "timelines.js",
+    "styles.js",
+    "service.py"
+  ],
+  "license": "MIT"
+}
